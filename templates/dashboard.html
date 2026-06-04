@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FutureScope AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">⚡ FutureScope AI</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/dashboard" class="active">Dashboard</a></li>
+    <li><a href="/assessment">Assessment</a></li>
+    <li><a href="/skills">Skills</a></li>
+    <li><a href="/roadmap">Roadmap</a></li>
+    <li><a href="/salary">Salary</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- Dashboard Banner -->
+  <div class="hero-banner animate">
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop"
+         alt="Dashboard" class="hero-banner-img">
+    <div class="hero-banner-overlay">
+      <div class="hero-badge" style="margin-bottom:12px;">📊 Live Insights</div>
+      <div class="hero-banner-text">Career Dashboard</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Career <span>Overview</span></h2>
+    <p>Real-time insights across all tracked career paths</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card animate">
+      <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80&auto=format&fit=crop" alt="Careers" class="card-img">
+      <div class="card-icon">💼</div>
+      <div class="card-label">Total Careers</div>
+      <div class="card-value">{{ total_careers }}</div>
+      <div class="card-desc" style="margin-top:8px;">Career paths tracked across all domains</div>
+    </div>
+    <div class="card animate-delay-1">
+      <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80&auto=format&fit=crop" alt="Top Career" class="card-img">
+      <div class="card-icon">🏆</div>
+      <div class="card-label">Top Career</div>
+      <div class="card-value" style="font-size:1.3rem;">{{ top_career }}</div>
+      <div class="card-desc" style="margin-top:8px;">Highest salary in the dataset</div>
+    </div>
+    <div class="card animate-delay-2">
+      <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=400&q=80&auto=format&fit=crop" alt="Salary" class="card-img">
+      <div class="card-icon">💰</div>
+      <div class="card-label">Highest Salary</div>
+      <div class="card-value">₹{{ (highest_salary / 100000) | int }}L</div>
+      <div class="card-desc" style="margin-top:8px;">Annual package (LPA)</div>
+    </div>
+  </div>
+
+  <div class="section-header" style="padding-top:0;">
+    <h2>Quick <span>Actions</span></h2>
+    <p>Jump right into what matters most</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card animate action-card">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80&auto=format&fit=crop" alt="Assessment" class="card-img">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <div class="card-icon" style="flex-shrink:0;">🎯</div>
+        <div>
+          <div class="card-title">Take Career Assessment</div>
+          <div class="card-desc">Find your best-fit career in under 2 minutes</div>
+          <a href="/assessment" class="btn btn-primary" style="margin-top:14px;">Start Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="card animate-delay-1 action-card">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format&fit=crop" alt="Salary" class="card-img">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <div class="card-icon" style="flex-shrink:0;">💰</div>
+        <div>
+          <div class="card-title">Explore Salary Data</div>
+          <div class="card-desc">Compare salaries across 50+ tech careers</div>
+          <a href="/salary" class="btn btn-outline" style="margin-top:14px;">View Salaries</a>
+        </div>
+      </div>
+    </div>
+    <div class="card animate-delay-2 action-card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80&auto=format&fit=crop" alt="Roadmap" class="card-img">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <div class="card-icon" style="flex-shrink:0;">🗺️</div>
+        <div>
+          <div class="card-title">Career Roadmap</div>
+          <div class="card-desc">Step-by-step guide to land your dream job</div>
+          <a href="/roadmap" class="btn btn-outline" style="margin-top:14px;">View Roadmap</a>
+        </div>
+      </div>
+    </div>
+    <div class="card animate-delay-3 action-card">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80&auto=format&fit=crop" alt="Skills" class="card-img">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <div class="card-icon" style="flex-shrink:0;">⚡</div>
+        <div>
+          <div class="card-title">Required Skills</div>
+          <div class="card-desc">Discover the skills you need to build now</div>
+          <a href="/skills" class="btn btn-outline" style="margin-top:14px;">View Skills</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

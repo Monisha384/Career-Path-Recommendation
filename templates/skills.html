@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills — FutureScope AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">⚡ FutureScope AI</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/assessment">Assessment</a></li>
+    <li><a href="/skills" class="active">Skills</a></li>
+    <li><a href="/roadmap">Roadmap</a></li>
+    <li><a href="/salary">Salary</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- Skills Banner -->
+  <div class="hero-banner animate">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80&auto=format&fit=crop"
+         alt="Skills" class="hero-banner-img">
+    <div class="hero-banner-overlay">
+      <div class="hero-badge" style="margin-bottom:12px;">⚡ Skill Intelligence</div>
+      <div class="hero-banner-text">Required Skills</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Required <span>Skills</span></h2>
+    <p>Top skills you need to build for an AI Engineer career</p>
+  </div>
+
+  <!-- Skills Visual Row -->
+  <div class="skills-img-row animate">
+    <div class="skills-img-card">
+      <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&q=80&auto=format&fit=crop" alt="Programming">
+      <span>Programming</span>
+    </div>
+    <div class="skills-img-card">
+      <img src="https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=400&q=80&auto=format&fit=crop" alt="Machine Learning">
+      <span>Machine Learning</span>
+    </div>
+    <div class="skills-img-card">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80&auto=format&fit=crop" alt="Data Analysis">
+      <span>Data Analysis</span>
+    </div>
+    <div class="skills-img-card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&q=80&auto=format&fit=crop" alt="Cloud & DevOps">
+      <span>Cloud &amp; DevOps</span>
+    </div>
+  </div>
+
+  <div class="skills-grid animate">
+    {% for skill in skills %}
+    <div class="skill-tag">
+      <span class="skill-dot"></span>
+      {{ skill }}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div style="text-align:center;padding-bottom:60px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="/assessment" class="btn btn-primary">🎯 Take Assessment</a>
+    <a href="/roadmap" class="btn btn-outline">🗺️ View Roadmap</a>
+  </div>
+
+  
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

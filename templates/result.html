@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result — FutureScope AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">⚡ FutureScope AI</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/assessment" class="active">Assessment</a></li>
+    <li><a href="/skills">Skills</a></li>
+    <li><a href="/roadmap">Roadmap</a></li>
+    <li><a href="/salary">Salary</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="section-header">
+    <h2>Your Career <span>Matches</span></h2>
+    <p>Based on your answers, here are your top AI-matched career paths</p>
+  </div>
+
+  <div class="result-list">
+    {% for rec in recommendations %}
+    <div class="result-card animate" data-delay="{{ loop.index0 }}">
+      <div class="result-rank rank-{{ loop.index }}">
+        {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}
+      </div>
+      <div class="result-info">
+        <div class="result-career">{{ rec.career }}</div>
+        <div class="result-bar-bg">
+          <div class="result-bar" data-score="{{ rec.score }}"></div>
+        </div>
+      </div>
+      <div class="result-score">{{ rec.score }}%</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div style="text-align:center;padding-bottom:60px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="/roadmap" class="btn btn-primary">🗺️ View Roadmap</a>
+    <a href="/skills" class="btn btn-outline">⚡ Required Skills</a>
+    <a href="/assessment" class="btn btn-outline">🔄 Retake Assessment</a>
+  </div>
+
+  
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+  document.querySelectorAll('.result-card[data-delay]').forEach(el => {
+    el.style.animationDelay = (parseFloat(el.dataset.delay) * 0.1) + 's';
+  });
+  document.querySelectorAll('.result-bar[data-score]').forEach(el => {
+    el.style.width = el.dataset.score + '%';
+  });
+</script>
+</body>
+</html>

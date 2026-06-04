@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Insights — FutureScope AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">⚡ FutureScope AI</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/assessment">Assessment</a></li>
+    <li><a href="/skills">Skills</a></li>
+    <li><a href="/roadmap">Roadmap</a></li>
+    <li><a href="/salary" class="active">Salary</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="section-header">
+    <h2>Salary <span>Insights</span></h2>
+    <p>Explore annual packages across 50+ tech career paths</p>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="table-container animate">
+      <div class="table-search">
+        <span style="color:var(--text-muted);font-size:1rem;">🔍</span>
+        <input type="text" id="salarySearch" placeholder="Search careers..." oninput="filterTable()">
+      </div>
+      <table id="salaryTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Career</th>
+            <th>Annual Salary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in salary_data %}
+          <tr>
+            <td style="color:var(--text-muted);">{{ loop.index }}</td>
+            <td style="font-weight:600;color:var(--text-primary);">{{ row.Career }}</td>
+            <td><span class="salary-badge">₹{{ (row.Salary / 100000) | int }} LPA</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+ 
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+  function filterTable() {
+    const q = document.getElementById('salarySearch').value.toLowerCase();
+    document.querySelectorAll('#salaryTable tbody tr').forEach(row => {
+      row.style.display = row.cells[1].textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

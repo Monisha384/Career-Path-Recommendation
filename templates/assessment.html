@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment — FutureScope AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">⚡ FutureScope AI</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/assessment" class="active">Assessment</a></li>
+    <li><a href="/skills">Skills</a></li>
+    <li><a href="/roadmap">Roadmap</a></li>
+    <li><a href="/salary">Salary</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="section-header">
+    <h2>Career <span>Assessment</span></h2>
+    <p>Answer a few questions and let our AI find your perfect career match</p>
+  </div>
+
+  <div class="form-wrapper">
+    <div class="form-card animate">
+      <form action="/result" method="get">
+
+        <div class="form-group">
+          <label>💻 Do you enjoy coding or programming? <span class="hint">Pick one</span></label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="coding" id="coding_yes" value="yes">
+              <label for="coding_yes">✅ Yes, I love it</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="coding" id="coding_no" value="no">
+              <label for="coding_no">❌ Not really</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>📐 Do you enjoy mathematics or logic? <span class="hint">Pick one</span></label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="math" id="math_yes" value="yes">
+              <label for="math_yes">✅ Yes, love it</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="math" id="math_no" value="no">
+              <label for="math_no">❌ Not my thing</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🎨 Are you interested in design or creativity? <span class="hint">Pick one</span></label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="design" id="design_yes" value="yes">
+              <label for="design_yes">✅ Absolutely</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="design" id="design_no" value="no">
+              <label for="design_no">❌ Not really</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🔐 Are you interested in cybersecurity or networking? <span class="hint">Pick one</span></label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="security" id="sec_yes" value="yes">
+              <label for="sec_yes">✅ Yes!</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="security" id="sec_no" value="no">
+              <label for="sec_no">❌ No</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>☁️ Do you enjoy working with cloud or infrastructure? <span class="hint">Pick one</span></label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="cloud" id="cloud_yes" value="yes">
+              <label for="cloud_yes">✅ Yes!</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="cloud" id="cloud_no" value="no">
+              <label for="cloud_no">❌ No</label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:14px;">
+          🚀 Find My Career Match
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

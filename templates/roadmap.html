@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap — FutureScope AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">⚡ FutureScope AI</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/assessment">Assessment</a></li>
+    <li><a href="/skills">Skills</a></li>
+    <li><a href="/roadmap" class="active">Roadmap</a></li>
+    <li><a href="/salary">Salary</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="section-header">
+    <h2>Career <span>Roadmap</span></h2>
+    <p>Your step-by-step guide to landing your dream tech career</p>
+  </div>
+
+  <div class="roadmap-timeline" style="--timeline-line:none">
+    {% for step in roadmap %}
+    <div class="roadmap-step animate" data-delay="{{ loop.index0 }}">
+      <div class="step-dot">{{ loop.index }}</div>
+      <div class="step-content">
+        <div class="step-title">{{ step }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div style="text-align:center;padding-bottom:60px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="/skills" class="btn btn-primary">⚡ View Skills</a>
+    <a href="/assessment" class="btn btn-outline">🎯 Take Assessment</a>
+  </div>
+
+ 
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+  document.querySelectorAll('.roadmap-step[data-delay]').forEach(el => {
+    el.style.animationDelay = (parseFloat(el.dataset.delay) * 0.1) + 's';
+  });
+</script>
+</body>
+</html>
